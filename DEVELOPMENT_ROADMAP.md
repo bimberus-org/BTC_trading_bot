@@ -38,14 +38,15 @@
 #### 2.1 Rozbudowa Testów
 - ✅ **test_risk_manager.py** - JUŻ ISTNIEJE
 - ✅ **test_strategy.py** - JUŻ ISTNIEJE
-- ❌ **test_order_manager.py** - BRAKUJE
+- ✅ **test_order_manager.py** - ZAIMPLEMENTOWANE (25 testów, 98% coverage)
+- ✅ **test_order_manager_advanced.py** - ZAIMPLEMENTOWANE (20 testów)
 - ❌ **test_indicators.py** - BRAKUJE
 - ❌ **test_binance_client.py** - BRAKUJE
 - ❌ **test_full_workflow.py** - BRAKUJE
 - ❌ **test_telegram_notifications.py** - BRAKUJE
 - ❌ **performance_benchmarks.py** - BRAKUJE
 
-**Status:** 25% zrobione
+**Status:** 45% zrobione ✅
 
 #### 2.2 Extended Backtesting
 - ✅ **Walk-forward analysis (rolling window)** - ZAIMPLEMENTOWANE
@@ -127,11 +128,11 @@
 
 ---
 
-### 🔥 **PRIORITY 2: Rozbudowa Testów (1 tydzień)**
+### 🔥 **PRIORITY 2: Rozbudowa Testów (1 tydzień)** ⏳ In Progress
 
 Testy to pewność, że wszystko działa!
 
-#### A. Unit Tests - Brakujące (3 dni)
+#### ✅ A. Unit Tests - OrderManager (2 dni) - DONE!
 ```python
 tests/unit/
 ├── test_order_manager.py      # KRYTYCZNE
