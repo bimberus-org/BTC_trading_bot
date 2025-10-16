@@ -52,6 +52,7 @@ logs/
 
 # Trading specific
 *.json
+!config/grafana/dashboards/*.json
 config.ini
 credentials.yml
 secrets/
