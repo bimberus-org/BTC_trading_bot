@@ -1,0 +1,163 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              📱 JAK ZDOBYĆ TELEGRAM CHAT ID - PROSTE KROKI                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ NAPRAWIONO: Skrypt nie wymaga już aiohttp!
+✅ Używa tylko biblioteki standardowej Python
+✅ AKTUALIZACJA: Automatycznie czyta .env lub .env.testnet
+
+════════════════════════════════════════════════════════════════════════════════
+KROK 1: UPEWNIJ SIĘ ŻE MASZ BOT TOKEN
+════════════════════════════════════════════════════════════════════════════════
+
+Skrypt automatycznie sprawdzi:
+  1. .env
+  2. .env.testnet
+
+Sprawdź czy masz token:
+cd /home/bimbek/GitHubRepos/BTC_trading_bot
+cat .env 2>/dev/null | grep TELEGRAM_BOT_TOKEN || cat .env.testnet | grep TELEGRAM_BOT_TOKEN
+
+Powinno pokazać:
+TELEGRAM_BOT_TOKEN=123456789:ABCdefGHI...
+
+════════════════════════════════════════════════════════════════════════════════
+OPCJA A: JEŚLI MASZ .env.testnet (ale nie .env)
+════════════════════════════════════════════════════════════════════════════════
+
+Skopiuj .env.testnet do .env:
+
+cp .env.testnet .env
+nano .env
+
+Dodaj swoje klucze:
+  - BINANCE_API_KEY
+  - BINANCE_SECRET_KEY
+  - TELEGRAM_BOT_TOKEN (już jest)
+  - TELEGRAM_CHAT_ID (dodasz po tym skrypcie)
+
+Zapisz: Ctrl+X, Y, Enter
+
+════════════════════════════════════════════════════════════════════════════════
+OPCJA B: JEŚLI MASZ .env
+════════════════════════════════════════════════════════════════════════════════
+
+Sprawdź czy jest TELEGRAM_BOT_TOKEN:
+
+cat .env | grep TELEGRAM_BOT_TOKEN
+
+Jeśli nie ma, dodaj:
+nano .env
+# Dodaj linię:
+TELEGRAM_BOT_TOKEN=twoj_token_z_botfather
+
+════════════════════════════════════════════════════════════════════════════════
+KROK 2: URUCHOM SKRYPT
+════════════════════════════════════════════════════════════════════════════════
+
+python3 -m bot.scripts.get_telegram_chat_id
+
+Skrypt automatycznie znajdzie token w .env lub .env.testnet!
+
+════════════════════════════════════════════════════════════════════════════════
+KROK 3: POSTĘPUJ WEDŁUG INSTRUKCJI
+════════════════════════════════════════════════════════════════════════════════
+
+Skrypt poprosi Cię:
+
+1. Otwórz Telegram na telefonie/komputerze
+
+2. Wyszukaj swojego bota (username z BotFather)
+
+3. Kliknij START lub wyślij /start
+
+4. Wyślij dowolną wiadomość (np. "Hello")
+
+5. Wróć do terminala i naciśnij ENTER
+
+6. Skrypt pokaże:
+   ✅ Chat ID
+   ✅ Wyśle testową wiadomość na Telegram
+   ✅ Powie Ci co dodać do .env
+
+════════════════════════════════════════════════════════════════════════════════
+KROK 4: DODAJ CHAT ID DO .env
+════════════════════════════════════════════════════════════════════════════════
+
+nano .env
+
+Dodaj linię (z numerem z poprzedniego kroku):
+TELEGRAM_CHAT_ID=123456789
+
+Zapisz: Ctrl+X, potem Y, potem Enter
+
+💡 TIP: Dodaj też do .env.testnet jeśli chcesz mieć backup:
+nano .env.testnet
+# Dodaj tę samą linię
+
+════════════════════════════════════════════════════════════════════════════════
+KROK 5: GOTOWE! PRZETESTUJ
+════════════════════════════════════════════════════════════════════════════════
+
+./quick_test.sh
+
+lub
+
+python3 -m bot.scripts.test_connection
+
+════════════════════════════════════════════════════════════════════════════════
+❓ PROBLEMY?
+════════════════════════════════════════════════════════════════════════════════
+
+Problem: "TELEGRAM_BOT_TOKEN not found"
+→ Sprawdź: cat .env .env.testnet 2>/dev/null | grep TELEGRAM
+→ Musisz mieć token w .env LUB .env.testnet
+→ Skopiuj z .env.testnet: cp .env.testnet .env
+
+Problem: "No messages found"
+→ Upewnij się że wysłałeś wiadomość DO bota
+→ Kliknij START w rozmowie z botem
+→ Wyślij "Hello" lub cokolwiek
+
+Problem: "Connection error"
+→ Sprawdź internet
+→ Spróbuj ponownie za minutę
+
+════════════════════════════════════════════════════════════════════════════════
+📋 PRZYKŁADOWA KONFIGURACJA .env
+════════════════════════════════════════════════════════════════════════════════
+
+# Binance Testnet
+BINANCE_API_KEY=your_testnet_api_key
+BINANCE_SECRET_KEY=your_testnet_secret_key
+BINANCE_TESTNET=true
+
+# Telegram (BOT TOKEN już masz, CHAT ID dodasz po skrypcie)
+TELEGRAM_BOT_TOKEN=123456789:ABCdefGHI...  ← Masz to
+TELEGRAM_CHAT_ID=123456789                 ← Zdobądź skryptem
+
+# Trading
+MAX_POSITION_SIZE=0.001
+RISK_PERCENTAGE=0.5
+MAX_DAILY_LOSS=2.0
+
+# Other
+POSTGRES_PASSWORD=test_password_123
+ENVIRONMENT=development
+LOG_LEVEL=DEBUG
+
+════════════════════════════════════════════════════════════════════════════════
+📖 WIĘCEJ INFO
+════════════════════════════════════════════════════════════════════════════════
+
+Pełna dokumentacja: TELEGRAM_SETUP.md
+cat TELEGRAM_SETUP.md
+
+════════════════════════════════════════════════════════════════════════════════
+
+TO WSZYSTKO! Teraz uruchom:
+
+    python3 -m bot.scripts.get_telegram_chat_id
+
+Skrypt automatycznie znajdzie token w .env lub .env.testnet! 🚀
+

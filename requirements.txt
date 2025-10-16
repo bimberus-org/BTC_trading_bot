@@ -1,0 +1,54 @@
+# Core Dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+
+# Exchange Connectors
+python-binance==1.0.19
+ccxt==4.2.25
+
+# Async Support
+aiohttp==3.9.1
+websockets==12.0
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.3
+ta==0.11.0  # Technical Analysis library
+
+# Database
+redis==5.0.1
+asyncpg==0.29.0
+sqlalchemy==2.0.25
+alembic==1.13.1
+
+# Machine Learning
+tensorflow>=2.16.1  # Updated for Python 3.12+
+scikit-learn==1.4.0
+optuna==3.5.0  # Hyperparameter optimization
+
+# Monitoring & Logging
+prometheus-client==0.19.0
+python-telegram-bot==20.7
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Development
+black==23.12.1
+flake8==7.0.0
+mypy==1.8.0
+pre-commit==3.6.0
+
+# Backtesting
+backtrader==1.9.78.123
+
+# Utilities
+python-json-logger==2.0.7
+schedule==1.2.0
+pytz==2023.3.post1

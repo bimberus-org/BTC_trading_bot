@@ -1,0 +1,42 @@
+trading:
+  # Exchange configuration
+  exchanges:
+    - name: binance
+      enabled: true
+      testnet: true
+      
+  # Trading pairs
+  symbols:
+    - BTCUSDT
+    - ETHUSDT
+    
+  # Strategies configuration
+  strategies:
+    - name: trend_following
+      enabled: true
+      symbol: BTCUSDT
+      timeframe: 5m
+      parameters:
+        fast_ema: 9
+        slow_ema: 21
+        rsi_period: 14
+        rsi_overbought: 70
+        rsi_oversold: 30
+        
+  # Risk management
+  risk:
+    max_position_size: 0.1
+    risk_per_trade: 1.0  # Percentage of balance
+    max_daily_loss: 5.0  # Percentage
+    max_open_positions: 3
+    
+  # Order execution
+  execution:
+    order_type: MARKET
+    slippage_tolerance: 0.1  # Percentage
+    
+  # Performance tracking
+  performance:
+    track_metrics: true
+    calculate_sharpe: true
+    report_interval: 86400  # Daily in seconds
